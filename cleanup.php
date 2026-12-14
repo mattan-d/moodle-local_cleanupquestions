@@ -46,13 +46,13 @@ if ($courseid) {
     $PAGE->set_heading(get_string('cleanupallcourses', 'local_cleanupquestions'));
 }
 
+// Do not use raw LIMIT — get_record_sql applies a DB-portable limit of 1.
 $existingtask = $DB->get_record_sql(
-    "SELECT * FROM {task_adhoc} 
-     WHERE classname = :classname 
+    "SELECT * FROM {task_adhoc}
+     WHERE classname = :classname
      AND (faildelay = 0 OR faildelay IS NULL)
      AND customdata LIKE :courseid
-     ORDER BY id DESC 
-     LIMIT 1",
+     ORDER BY id DESC",
     [
         'classname' => '\\local_cleanupquestions\\task\\cleanup_adhoc_task',
         'courseid' => '%"courseid":' . $courseid . '%'

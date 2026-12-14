@@ -545,7 +545,8 @@ Examples:
                     continue; // Keep the oldest question
                 }
                 
-                // Check if question is used in any attempts and get usage details
+                // Check if question is used in any attempts and get usage details.
+                // Do not use raw LIMIT — get_record_sql applies a DB-portable limit of 1.
                 $usageinfo = $DB->get_record_sql("
                     SELECT quba.component, quba.contextid, ctx.instanceid as cmid
                     FROM {question_attempts} qa
@@ -553,7 +554,6 @@ Examples:
                     LEFT JOIN {context} ctx ON ctx.id = quba.contextid AND ctx.contextlevel = :contextmodule
                     WHERE qa.questionid = :questionid
                     AND quba.component <> :preview
-                    LIMIT 1
                 ", [
                     'questionid' => $question->id,
                     'preview' => 'core_question_preview',
